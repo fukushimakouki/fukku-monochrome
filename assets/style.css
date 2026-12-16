@@ -449,8 +449,8 @@ body:has(#words:target) nav a[href="#words"] {
   }
 
   .item-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10mm;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7mm;
   }
 
   .item {
