@@ -129,7 +129,7 @@ body:has(#words:target) nav a[href="#words"] {
   padding-block: clamp(2.75rem, 6vw, 6rem);
 }
 
-.hero h1, .feature h2, .words blockquote p {
+.hero h1, .collection h2, .item figcaption, .words blockquote p {
   font-family: var(--serif);
   font-weight: 700;
   font-feature-settings: "palt";
@@ -170,7 +170,7 @@ body:has(#words:target) nav a[href="#words"] {
   background: #aabbe619;
 }
 
-.hero-photo, .feature-photo {
+.hero-photo {
   position: relative;
   background: #23262a;
   border: 1px solid var(--line);
@@ -185,7 +185,7 @@ body:has(#words:target) nav a[href="#words"] {
   object-position: 50% 52%;
 }
 
-figure figcaption {
+.hero-photo figcaption {
   position: absolute;
   inset: auto .65rem .65rem auto;
   padding: .18rem .48rem;
@@ -195,28 +195,71 @@ figure figcaption {
   letter-spacing: .035em;
 }
 
-.feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2.75rem, 8vw, 8rem);
+.collection {
   padding-block: clamp(3.25rem, 7vw, 7rem);
   border-top: 1px solid var(--line);
 }
 
-.feature-clothes .feature-photo {
-  grid-row: 1;
-  grid-column: 1;
+.collection-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.feature-accessories {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+.collection h2 {
+  font-size: clamp(2.125rem, 4.25vw, 4.25rem);
+  line-height: 1.26;
+  letter-spacing: -.045em;
 }
 
-.feature-photo img {
-  aspect-ratio: 4 / 3;
+.collection-header p {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.item-list {
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+.item img {
+  grid-area: 1 / 1 / 2 / 9;
+  aspect-ratio: 8 / 5;
   height: auto;
   object-fit: cover;
+  border: 1px solid var(--line);
+  background: #23262a;
+}
+
+/* 写真と一言を1列分重ね、2枚目は左右の配置を入れ替える。 */
+.item figcaption {
+  grid-area: 1 / 8 / 2 / -1;
+  z-index: 1;
+  padding: clamp(.9rem, 2.2vw, 1.9rem) clamp(1.1rem, 3vw, 2.6rem);
+  background: #111214ed;
+  color: var(--paper);
+  font-size: clamp(1.45rem, 2.65vw, 2.75rem);
+  line-height: 1.4;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.item:nth-child(even) img {
+  grid-column: 5 / -1;
+}
+
+.item:nth-child(even) figcaption {
+  grid-column: 1 / 6;
+  text-align: end;
 }
 
 .section-label {
@@ -226,14 +269,7 @@ figure figcaption {
   letter-spacing: .12em;
 }
 
-.feature h2 {
-  margin-block: .6rem 1.25rem;
-  font-size: clamp(2.125rem, 4.25vw, 4.25rem);
-  line-height: 1.26;
-  letter-spacing: -.045em;
-}
-
-.feature-copy > p:last-child, .words-context {
+.words-context {
   max-width: 31em;
   color: var(--muted);
   line-height: 2.05;
@@ -285,7 +321,7 @@ figure figcaption {
 }
 
 @media (max-width: 52rem) {
-  .hero, .feature, .feature-accessories {
+  .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
@@ -306,9 +342,28 @@ figure figcaption {
     object-position: 50% 38%;
   }
 
-  .feature-clothes .feature-photo {
-    grid-row: auto;
-    grid-column: auto;
+  .item {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .item img {
+    grid-area: 1 / 1 / 2 / 8;
+    aspect-ratio: 4 / 3;
+  }
+
+  .item figcaption {
+    grid-area: 2 / 2 / 3 / -1;
+    margin-top: -1.5rem;
+    padding: .6rem 1rem .75rem;
+    font-size: clamp(1.23rem, 4.5vw, 2.1rem);
+  }
+
+  .item:nth-child(even) img {
+    grid-column: 2 / -1;
+  }
+
+  .item:nth-child(even) figcaption {
+    grid-column: 1 / 8;
   }
 
   .wide-break {
@@ -350,7 +405,7 @@ figure figcaption {
     aspect-ratio: 5 / 6;
   }
 
-  .feature-copy > p:last-child, .words-context {
+  .words-context {
     line-height: 1.95;
   }
 }
@@ -378,19 +433,44 @@ figure figcaption {
     width: calc(100% - 26mm);
   }
 
-  .hero, .feature, .words {
+  .hero, .collection, .words {
     padding-block: 12mm;
     min-height: 190mm;
     border: 0;
     break-inside: avoid;
   }
 
-  .feature, .words {
+  .collection, .words {
     break-before: page;
   }
 
-  .hero-photo img, .feature-photo img {
+  .hero-photo img {
     max-height: 155mm;
+  }
+
+  .item-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10mm;
+  }
+
+  .item {
+    display: block;
+    break-inside: avoid;
+  }
+
+  .item:only-child {
+    grid-column: 1 / -1;
+    width: 64%;
+  }
+
+  .item img {
+    max-height: 115mm;
+  }
+
+  .item figcaption {
+    margin-top: 0;
+    padding: 3mm 0;
+    font-size: 19pt;
   }
 
   .words {
