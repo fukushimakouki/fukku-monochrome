@@ -264,6 +264,7 @@ body:has(#words:target) nav a[href="#words"] {
 
 .words {
   display: grid;
+  gap: clamp(1rem, 2.1vw, 1.75rem);
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
   border-top: 1px solid var(--line);
 }
@@ -337,6 +338,14 @@ body:has(#words:target) nav a[href="#words"] {
   text-shadow: 0 .125rem 1.125rem #05060bea;
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+.words .words-addition {
+  padding-block: clamp(1.75rem, 3.4vw, 3.25rem);
+}
+
+.words-addition blockquote p {
+  font-size: clamp(1.5rem, 3.4vw, 3.25rem);
 }
 
 .words-author {
