@@ -264,64 +264,51 @@ body:has(#words:target) nav a[href="#words"] {
 
 .words {
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.2fr);
-  gap: clamp(1.75rem, 4.5vw, 4.5rem);
-  padding-block: clamp(3.5rem, 8vw, 7rem);
+  padding-block: clamp(3.25rem, 6.5vw, 6rem);
   border-top: 1px solid var(--line);
 }
 
-.words-heading {
+.words-entry {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.words-entry + .words-entry {
+  margin-block-start: clamp(1.5rem, 3.2vw, 3rem);
+  padding-block-start: clamp(1.5rem, 3.2vw, 3rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.words-label {
   display: flex;
   align-items: center;
   align-self: start;
   gap: .875rem;
+  margin-block-start: .5em;
   color: var(--blue);
   font-size: .875rem;
   font-weight: 600;
   line-height: 1.65;
   letter-spacing: .14em;
+  white-space: nowrap;
 }
 
-.words-heading::before {
+.words-label::before {
   content: "";
-  flex: 0 0 clamp(1.5rem, 3vw, 2.75rem);
+  flex: 0 0 clamp(1.25rem, 2.8vw, 2.5rem);
   height: 1px;
   background: currentColor;
 }
 
-.words-kind {
-  margin-block-end: clamp(.625rem, 1.6vw, 1.375rem);
-  color: var(--muted);
-  font-size: .8125rem;
-  line-height: 1.65;
-  letter-spacing: .16em;
-}
-
-.words-motto {
-  font-size: clamp(1.625rem, 5.6vw, 4.5rem);
-  line-height: 1.28;
+.words blockquote p {
+  font-size: clamp(1.875rem, 4.25vw, 3.75rem);
+  line-height: 1.32;
   letter-spacing: -.045em;
 }
 
-.words-motto span {
-  color: var(--blue);
-}
-
-.words-reflection {
-  width: fit-content;
-  max-width: 100%;
-  margin-block-start: clamp(1.5rem, 3.5vw, 3.25rem);
-  margin-inline-start: auto;
-  padding-inline-start: 1rem;
-  border-inline-start: 1px solid var(--line);
-  color: var(--muted);
-  font-size: clamp(1rem, 2.1vw, 1.75rem);
-  line-height: 1.75;
-  letter-spacing: -.02em;
-}
-
 .words-author {
-  margin-block-start: .875rem;
+  margin-block-start: clamp(1.25rem, 2.7vw, 2.25rem);
   color: var(--muted);
   font-size: .8125rem;
   letter-spacing: .08em;
@@ -343,8 +330,17 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 52rem) {
-  .words {
+  .words-entry {
     grid-template-columns: minmax(0, 1fr);
+    gap: .875rem;
+  }
+
+  .words-label {
+    margin-block-start: 0;
+  }
+
+  .words blockquote p {
+    font-size: clamp(1rem, 5.4vw, 2.25rem);
   }
 
   .hero {
