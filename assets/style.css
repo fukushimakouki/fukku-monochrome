@@ -264,7 +264,6 @@ body:has(#words:target) nav a[href="#words"] {
 
 .words {
   display: grid;
-  gap: clamp(2.75rem, 6vw, 5.5rem);
   padding-block: clamp(4.25rem, 11vw, 10rem);
   text-align: center;
   border-top: 1px solid var(--line);
@@ -283,24 +282,11 @@ body:has(#words:target) nav a[href="#words"] {
   letter-spacing: .08em;
 }
 
-.interest-tags {
+.words-labels {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: .625rem;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.interest-tags li {
-  padding: .375rem .875rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #18191c;
-  color: var(--paper);
-  font-size: .9375rem;
-  line-height: 1.5;
 }
 
 .words blockquote {
@@ -484,6 +470,5 @@ body:has(#words:target) nav a[href="#words"] {
 
   .words {
     align-content: center;
-    gap: 10mm;
   }
 }
