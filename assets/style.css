@@ -288,9 +288,9 @@ body:has(#words:target) nav a[href="#words"] {
 .words figure::before {
   inset: 0 0 0 27%;
   background:
-    linear-gradient(90deg, #090b0f, #090b0fed 18%, #090b0f8c 61%, #090b0f36),
-    linear-gradient(153deg, #1526471a 15%, #1a376ca3 52%, #080b12c4 100%),
-    url("../images/black-textures.webp") 64% 72% / cover no-repeat;
+    linear-gradient(90deg, #090b0f, #090b0fe6 18%, transparent 70%),
+    linear-gradient(145deg, transparent 37%, #7398cf19 50%, #16264424 63%, transparent 80%),
+    radial-gradient(ellipse at 91% 24%, #223b62, #121f37 40%, #090b0f 78%);
 }
 
 .words figure::after {
