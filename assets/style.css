@@ -344,6 +344,13 @@ body:has(#words:target) nav a[href="#words"] {
   padding-block: clamp(1.75rem, 3.4vw, 3.25rem);
 }
 
+.words .words-addition::before {
+  --words-shade: linear-gradient(90deg, #06090faf, #06090f7a 56%, #06090f18 94%);
+  background:
+    var(--words-shade),
+    url("../images/quote-night-drive.webp") 76% 68% / cover no-repeat;
+}
+
 .words-addition blockquote p {
   font-size: clamp(1.5rem, 3.4vw, 3.25rem);
 }
@@ -381,6 +388,11 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 52rem) {
+  .words .words-addition::before {
+    --words-shade: linear-gradient(90deg, #06090fbf, #06090fa6 55%, #06090f58);
+    background-position: center, right center;
+  }
+
   .words figure::before {
     --words-shade: linear-gradient(90deg, #090b0fbc, #090b0fde 56%, #090b0fb5 87%, #090b0f57);
     background-position: center, 82% center;
