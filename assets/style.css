@@ -264,12 +264,41 @@ body:has(#words:target) nav a[href="#words"] {
 
 .words {
   display: grid;
-  padding-block: clamp(3.5rem, 7.5vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
   border-top: 1px solid var(--line);
 }
 
 .words figure {
-  margin-inline-start: clamp(2rem, 11vw, 10rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.5rem, 4.6vw, 4rem) clamp(1.125rem, 6vw, 5.5rem);
+  border: 1px solid #aabbe63d;
+  background: #090b0f;
+}
+
+.words figure::before,
+.words figure::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.words figure::before {
+  inset: 0 0 0 27%;
+  background:
+    linear-gradient(90deg, #090b0f, #090b0fed 18%, #090b0f8c 61%, #090b0f36),
+    linear-gradient(153deg, #1526471a 15%, #1a376ca3 52%, #080b12c4 100%),
+    url("../images/black-textures.webp") 64% 72% / cover no-repeat;
+}
+
+.words figure::after {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 34%, #c7d7f5a1 73%, transparent) left top / 100% 1px no-repeat,
+    radial-gradient(ellipse at 83% 7%, #5388d234, transparent 49%),
+    linear-gradient(0deg, #07080de6, transparent 33%);
 }
 
 .words-labels {
@@ -303,19 +332,30 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 .words blockquote p {
-  font-size: clamp(1.875rem, 4.25vw, 3.75rem);
-  line-height: 1.38;
+  font-size: clamp(1.875rem, 4.35vw, 4rem);
+  line-height: 1.35;
   letter-spacing: -.045em;
+  text-shadow: 0 .125rem 1.125rem #05060bea;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .words-author {
-  margin-block-start: clamp(1.25rem, 2.7vw, 2.25rem);
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin-block-start: clamp(1.25rem, 2.7vw, 2rem);
+  color: #c5cede;
   font-size: .8125rem;
   letter-spacing: .08em;
-  text-align: end;
+}
+
+.words-author::before {
+  content: "";
+  flex: 0 0 1.5rem;
+  height: 1px;
+  background: #aabbe66b;
 }
 
 .site-footer {
@@ -333,12 +373,12 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 52rem) {
-  .words figure {
-    margin-inline-start: 0;
+  .words figure::before {
+    inset-inline-start: 4%;
   }
 
   .words blockquote p {
-    font-size: clamp(1rem, 5.4vw, 2.25rem);
+    font-size: clamp(1rem, 5.05vw, 2.25rem);
   }
 
   .hero {
@@ -392,6 +432,14 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 32rem) {
+  .words {
+    width: calc(100% - var(--gutter));
+  }
+
+  .words figure {
+    padding-inline: clamp(.875rem, 3.7vw, 1.125rem);
+  }
+
   :root {
     scroll-padding-top: 4rem;
   }
