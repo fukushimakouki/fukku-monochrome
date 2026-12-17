@@ -286,20 +286,16 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 .words figure::before {
-  inset: 0 0 0 27%;
+  inset: 0;
   background:
-    linear-gradient(90deg, #090b0f, #090b0ff2 22%, #090b0f5c 57%, transparent 89%),
-    linear-gradient(140deg, #080b12b3 2%, transparent 32% 68%, #090b0f90 95%),
-    radial-gradient(ellipse 28rem 20rem at 108% 60%, transparent 49.8%, #acc8ff61 50%, transparent 50.28%),
-    repeating-radial-gradient(ellipse 28rem 20rem at 108% 60%, transparent 0 1.38rem, #8db1f038 1.4rem 1.46rem, transparent 1.48rem 1.75rem),
-    radial-gradient(ellipse at 89% 26%, #213a62, #121f37 40%, #090b0f 78%);
+    linear-gradient(90deg, #090b0f9c, #090b0f68 42%, #090b0f35),
+    url("../images/quote-black-facets.webp") 71% center / cover no-repeat;
 }
 
 .words figure::after {
   inset: 0;
   background:
     linear-gradient(90deg, transparent 34%, #c7d7f5a1 73%, transparent) left top / 100% 1px no-repeat,
-    radial-gradient(ellipse at 83% 7%, #5388d234, transparent 49%),
     linear-gradient(0deg, #07080de6, transparent 33%);
 }
 
@@ -376,7 +372,7 @@ body:has(#words:target) nav a[href="#words"] {
 
 @media (max-width: 52rem) {
   .words figure::before {
-    inset-inline-start: 4%;
+    background-position: center, 64% center;
   }
 
   .words blockquote p {
