@@ -264,47 +264,50 @@ body:has(#words:target) nav a[href="#words"] {
 
 .words {
   display: grid;
-  padding-block: clamp(3.25rem, 6.5vw, 6rem);
+  padding-block: clamp(3.5rem, 7.5vw, 7rem);
   border-top: 1px solid var(--line);
 }
 
-.words-entry {
-  display: grid;
-  grid-template-columns: minmax(7rem, 1fr) minmax(0, 5fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+.words figure {
+  margin-inline-start: clamp(2rem, 11vw, 10rem);
 }
 
-.words-entry + .words-entry {
-  margin-block-start: clamp(1.5rem, 3.2vw, 3rem);
-  padding-block-start: clamp(1.5rem, 3.2vw, 3rem);
-  border-block-start: 1px solid var(--line);
-}
-
-.words-label {
+.words-labels {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  align-self: start;
   gap: .875rem;
-  margin-block-start: .5em;
+  margin-block-end: clamp(1.25rem, 2.8vw, 2.5rem);
   color: var(--blue);
   font-size: .875rem;
   font-weight: 600;
   line-height: 1.65;
   letter-spacing: .14em;
-  white-space: nowrap;
 }
 
-.words-label::before {
+.words-labels::before {
   content: "";
   flex: 0 0 clamp(1.25rem, 2.8vw, 2.5rem);
   height: 1px;
   background: currentColor;
 }
 
+.words-labels h2 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.words-labels span {
+  padding-inline-start: .875rem;
+  border-inline-start: 1px solid var(--line);
+}
+
 .words blockquote p {
   font-size: clamp(1.875rem, 4.25vw, 3.75rem);
-  line-height: 1.32;
+  line-height: 1.38;
   letter-spacing: -.045em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .words-author {
@@ -330,13 +333,8 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 52rem) {
-  .words-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .875rem;
-  }
-
-  .words-label {
-    margin-block-start: 0;
+  .words figure {
+    margin-inline-start: 0;
   }
 
   .words blockquote p {
