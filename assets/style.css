@@ -451,6 +451,7 @@ body:has(#words:target) nav a[href="#words"] {
   }
 
   #black-jacket figcaption,
+  #black-trousers figcaption,
   #black-shirt figcaption,
   #black-necklace figcaption {
     margin-top: 0;
