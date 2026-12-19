@@ -172,6 +172,8 @@ body:has(#words:target) nav a[href="#words"] {
 
 .hero-photo {
   position: relative;
+  width: min(100%, 36rem);
+  justify-self: end;
   background: #23262a;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -180,9 +182,7 @@ body:has(#words:target) nav a[href="#words"] {
 .hero-photo img {
   aspect-ratio: 5 / 6;
   height: auto;
-  max-height: 43rem;
-  object-fit: cover;
-  object-position: 50% 52%;
+  object-fit: contain;
 }
 
 .hero-photo figcaption {
@@ -417,10 +417,9 @@ body:has(#words:target) nav a[href="#words"] {
     white-space: nowrap;
   }
 
-  .hero-photo img {
-    aspect-ratio: 5 / 4;
-    max-height: 35rem;
-    object-position: 50% 38%;
+  .hero-photo {
+    width: min(100%, 29rem);
+    justify-self: center;
   }
 
   .item {
@@ -492,10 +491,6 @@ body:has(#words:target) nav a[href="#words"] {
 
   .jump-link {
     margin-top: 1.25rem;
-  }
-
-  .hero-photo img {
-    aspect-ratio: 5 / 6;
   }
 }
 
