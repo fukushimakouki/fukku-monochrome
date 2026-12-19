@@ -355,6 +355,11 @@ body:has(#words:target) nav a[href="#words"] {
   font-size: clamp(1.5rem, 3.4vw, 3.25rem);
 }
 
+.words-continuation {
+  display: block;
+  padding-inline-start: 2em;
+}
+
 .words-author {
   display: flex;
   align-items: center;
@@ -463,6 +468,10 @@ body:has(#words:target) nav a[href="#words"] {
 }
 
 @media (max-width: 32rem) {
+  .words-ending {
+    display: block;
+  }
+
   .words {
     width: calc(100% - var(--gutter));
   }
